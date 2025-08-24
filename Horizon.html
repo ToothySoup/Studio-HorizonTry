@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Horizon — Roblox PvP Games</title>
+  <meta name="description" content="Studio Horizon builds competitive Roblox PvP experiences. Join our Discord to follow updates, playtests, and events." />
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Studio Horizon — Roblox PvP Games" />
+  <meta property="og:description" content="We make Roblox PvP games. Join our Discord to get involved." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%237c3aed'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='100%' height='100%' fill='%230b1220'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='url(%23g)' font-family='Segoe UI,Roboto,Arial' font-size='72' font-weight='700'>Studio Horizon</text><text x='50%' y='63%' dominant-baseline='middle' text-anchor='middle' fill='%23e5e7eb' font-family='Segoe UI,Roboto,Arial' font-size='28'>Roblox PvP Games</text></svg>" />
+  <!-- Favicon (emoji) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎮%3C/text%3E%3C/svg%3E">
+  <style>
+    /* ====== CSS RESET (trimmed) ====== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body,h1,h2,h3,h4,p,figure,blockquote{margin:0}
+    img{max-width:100%;display:block}
+    button{font:inherit}
+    /* ====== THEME ====== */
+    :root{
+      --bg: #0b1220;
+      --panel: #0f172a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --line: #1f2937;
+      --brand-1: #7c3aed; /* violet */
+      --brand-2: #06b6d4; /* cyan */
+      --accent: #22d3ee;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 14px;
+      --grid: radial-gradient(transparent 1px, rgba(255,255,255,.03) 1px);
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #ffffff;
+        --panel: #f8fafc;
+        --text: #0f172a;
+        --muted: #475569;
+        --line: #e5e7eb;
+        color-scheme: light;
+      }
+    }
+    [data-theme="light"]{
+      --bg: #ffffff; --panel:#f8fafc; --text:#0f172a; --muted:#475569; --line:#e5e7eb; color-scheme:light;
+    }
+    [data-theme="dark"]{
+      --bg: #0b1220; --panel:#0f172a; --text:#e5e7eb; --muted:#94a3b8; --line:#1f2937; color-scheme:dark;
+    }
+
+    /* ====== LAYOUT ====== */
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Noto Sans, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        linear-gradient(180deg, rgba(124,58,237,.08), transparent 40%),
+        radial-gradient(1200px 600px at 100% -10%, rgba(6,182,212,.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container{width:min(1100px, 92vw); margin-inline:auto}
+    .glass{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+    .gradient-text{
+      background: linear-gradient(90deg,var(--brand-1),var(--brand-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    a{color:var(--accent); text-decoration: none}
+    a:hover{text-decoration: underline}
+
+    /* ====== HEADER ====== */
+    header{
+      position: sticky; top:0; z-index:1000;
+      background: linear-gradient(180deg, rgba(11,18,32,.85), rgba(11,18,32,.55));
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;
+    }
+    .brand svg{width:36px; height:36px}
+    .brand-title{font-weight:800; letter-spacing:.3px}
+    nav ul{display:flex; gap:18px; list-style:none; padding:0; margin:0}
+    nav a{color:var(--muted); padding:10px 12px; border-radius:10px}
+    nav a:hover{background: rgba(255,255,255,.06); color:var(--text); text-decoration:none}
+    .nav-cta{display:flex; gap:10px; align-items:center}
+    .btn{
+      --bgc: linear-gradient(90deg,var(--brand-1),var(--brand-2));
+      border: 0; color:white; padding:12px 16px; border-radius:12px; font-weight:700;
+      background: var(--bgc); box-shadow: 0 6px 20px rgba(6,182,212,.28);
+      cursor:pointer;
+    }
+    .btn.secondary{
+      --bgc: transparent; color: var(--text); border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+    }
+    .menu-btn{display:none}
+
+    /* ====== HERO ====== */
+    .hero{
+      padding: clamp(48px, 10vw, 120px) 0 56px;
+      position: relative;
+      isolation: isolate;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:center;
+    }
+    .hero h1{
+      font-size: clamp(32px, 6vw, 64px); line-height:1.05; letter-spacing:-0.02em;
+    }
+    .hero p{color:var(--muted); font-size: clamp(16px, 2.3vw, 20px); margin-top:16px}
+    .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
+    .statz{display:flex; gap:24px; margin-top:28px; color:var(--muted)}
+    .statz strong{color:var(--text); font-size:20px}
+
+    .hero-card{
+      aspect-ratio: 16/10;
+      border-radius: var(--radius);
+      position: relative; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: var(--shadow);
+      background:
+        linear-gradient(120deg, rgba(124,58,237,.16), rgba(6,182,212,.10)),
+        radial-gradient(600px 280px at 30% 20%, rgba(255,255,255,.06), transparent 50%),
+        #0d1426;
+    }
+    .badge{
+      position: absolute; top:14px; left:14px;
+      padding:8px 12px; font-weight:700;
+      background: linear-gradient(90deg,rgba(124,58,237,.9),rgba(6,182,212,.9));
+      border-radius:999px; color:white; letter-spacing:.3px
+    }
+    .scanlines::after{
+      content:""; position:absolute; inset:0; background: repeating-linear-gradient(180deg, rgba(255,255,255,.03) 0 2px, transparent 2px 4px); mix-blend-mode: overlay; pointer-events:none
+    }
+    .card-grid{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; padding:16px;
+    }
+    .card{
+      border-radius: 12px; padding:12px; border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    }
+    .card h4{font-size:16px}
+    .chip{display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.12); color:var(--muted); font-size:12px}
+
+    /* ====== FEATURE GRID ====== */
+    section{padding:60px 0}
+    .section-title{font-size: clamp(22px,4vw,34px); margin-bottom:14px}
+    .section-sub{color:var(--muted); margin-bottom:26px}
+    .features{
+      display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+    }
+    .feature{padding:18px; border:1px solid var(--line); border-radius:14px; background: var(--panel)}
+    .feature h3{font-size:18px}
+    .icon{
+      width:34px; height:34px; border-radius:10px; display:grid; place-items:center; margin-bottom:10px;
+      background: linear-gradient(90deg,var(--brand-1),var(--brand-2)); color:#fff; font-weight:900
+    }
+
+    /* ====== SHOWCASE ====== */
+    .showcase{display:grid; grid-template-columns:2fr 1fr; gap:16px}
+    .tile{
+      border:1px solid var(--line); border-radius:16px; padding:16px; background: var(--panel);
+    }
+    .thumb{
+      aspect-ratio: 16 / 9; border-radius:12px; overflow:hidden; margin-bottom:12px;
+      background:
+        linear-gradient(120deg, rgba(124,58,237,.18), rgba(6,182,212,.12)),
+        url('data:image/svg+xml;utf8,<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="%23151b2c"/><stop offset="1" stop-color="%2310182b"/></linearGradient></defs><rect width="100%" height="100%" fill="url(%23g)"/><g fill="%233b82f6" opacity="0.35"><rect x="80" y="120" width="180" height="180" transform="rotate(15 170 210)"/><rect x="350" y="50" width="200" height="200" transform="rotate(-10 450 150)"/></g><text x="50%" y="50%" font-family="Segoe UI,Roboto,Arial" font-size="36" fill="%23e5e7eb" text-anchor="middle" dominant-baseline="middle">Preview</text></svg>') center/cover no-repeat;
+    }
+
+    /* ====== ROADMAP ====== */
+    .roadmap{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .step{padding:18px; border-radius:14px; border:1px solid var(--line); background: var(--panel)}
+    .step h4{margin-bottom:6px}
+    .step .when{font-size:12px; color:var(--muted); margin-bottom:8px}
+
+    /* ====== CTA STRIP ====== */
+    .cta{
+      display:grid; grid-template-columns:1.6fr .4fr; gap:16px; align-items:center;
+      padding:22px; border-radius:16px; border:1px solid rgba(255,255,255,.14);
+      background:
+        linear-gradient(90deg, rgba(124,58,237,.2), rgba(6,182,212,.2)),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+    }
+    .cta p{color:var(--text); margin:0}
+
+    /* ====== FOOTER ====== */
+    footer{padding:50px 0 30px; color:var(--muted)}
+    .foot{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; border-top:1px dashed var(--line); padding-top:18px}
+    .social a{display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--line); border-radius:12px; color:var(--text); text-decoration:none}
+    .social a:hover{background: rgba(255,255,255,.06)}
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .showcase{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .roadmap{grid-template-columns:1fr 1fr}
+      .cta{grid-template-columns:1fr}
+      nav ul{display:none}
+      .menu-btn{display:inline-flex}
+    }
+    @media (max-width: 600px){
+      .features{grid-template-columns:1fr}
+      .roadmap{grid-template-columns:1fr}
+      .card-grid{grid-template-columns:1fr 1fr}
+    }
+
+    /* ====== MOTION RESPECT ====== */
+    @media (prefers-reduced-motion: no-preference){
+      .float-up{animation: floatUp .8s ease-out both}
+      .hero h1{animation: slideIn .7s ease-out both}
+      .badge{animation: pop .6s ease-out .2s both}
+    }
+    @keyframes floatUp{from{opacity:0; transform:translateY(12px)}}
+    @keyframes slideIn{from{opacity:0; transform:translateX(-14px)}}
+    @keyframes pop{0%{transform:scale(.8); opacity:0}100%{transform:scale(1); opacity:1}}
+  </style>
+</head>
+<body>
+  <!-- ====== HEADER ====== -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main Navigation">
+      <a class="brand" href="#top" aria-label="Studio Horizon Home">
+        <!-- Simple horizon logo -->
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoG" x1="0" x2="1">
+              <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="28" fill="none" stroke="url(#logoG)" stroke-width="4"/>
+          <path d="M6 36 Q32 18 58 36" fill="none" stroke="url(#logoG)" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">Studio <span class="gradient-text">Horizon</span></div>
+          <small style="color:var(--muted)">Roblox PvP Games</small>
+        </div>
+      </a>
+
+      <button class="btn secondary menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuList">☰ Menu</button>
+      <nav>
+        <ul id="menuList">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#showcase">Showcase</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#community">Community</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn secondary" id="themeToggle" aria-label="Toggle theme">🌓 Theme</button>
+        <a class="btn" href="https://discord.gg/Hbx2PrTukA" target="_blank" rel="noopener" aria-label="Join our Discord (opens in new tab)">Join Discord</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== HERO ====== -->
+  <main id="top" class="hero">
+    <div class="container hero-grid">
+      <div class="float-up">
+        <h1>We make <span class="gradient-text">Roblox PvP</span> games that feel <em>crisp</em> ⚔️</h1>
+        <p>Competitive. Responsive. Built for clutch moments and highlight reels. Studio Horizon crafts arenas and shooters with tight controls and fair matchmaking.</p>
+        <div class="actions">
+          <a class="btn" href="https://discord.gg/Hbx2PrTukA" target="_blank" rel="noopener">Join our Discord</a>
+          <button class="btn secondary" id="copyInvite" data-invite="https://discord.gg/Hbx2PrTukA">Copy Invite</button>
+        </div>
+        <div class="statz" aria-label="Studio stats">
+          <div><strong>⚙️ Low‑latency</strong><br><small>Server‑friendly netcode</small></div>
+          <div><strong>🛡️ Anti‑cheat</strong><br><small>Fair, competitive play</small></div>
+          <div><strong>🎯 Ranked</strong><br><small>Elo & seasonal ladders</small></div>
+        </div>
+      </div>
+
+      <div class="hero-card scanlines" role="img" aria-label="Futuristic arena preview with gradient lighting">
+        <span class="badge">NEW • Playtests Soon</span>
+        <div class="card-grid" aria-hidden="true">
+          <div class="card">
+            <div class="chip">Mode</div>
+            <h4>3v3 Arena</h4>
+            <small class="muted">Tactical abilities • Fast rounds</small>
+          </div>
+          <div class="card">
+            <div class="chip">Focus</div>
+            <h4>Hit‑reg First</h4>
+            <small class="muted">Client-side prediction</small>
+          </div>
+          <div class="card">
+            <div class="chip">Ranked</div>
+            <h4>Season Zero</h4>
+            <small class="muted">Cosmetics to earn</small>
+          </div>
+          <div class="card">
+            <div class="chip">Maps</div>
+            <h4>Skyline • Foundry</h4>
+            <small class="muted">Vertical playstyles</small>
+          </div>
+          <div class="card">
+            <div class="chip">Anti‑Cheat</div>
+            <h4>Behavior + Heuristics</h4>
+            <small class="muted">Server validation</small>
+          </div>
+          <div class="card">
+            <div class="chip">Platforms</div>
+            <h4>PC • Mobile • Console</h4>
+            <small class="muted">Controller aim assist</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====== FEATURES ====== -->
+  <section id="features" class="container">
+    <h2 class="section-title">Built for competitive play</h2>
+    <p class="section-sub">From input to impact—everything optimized for fair, skill‑expressive matches.</p>
+    <div class="features">
+      <article class="feature">
+        <div class="icon">⚡</div>
+        <h3>Lag‑tolerant Netcode</h3>
+        <p>Client prediction + server reconciliation for smooth hit‑reg, even under spiky ping.</p>
+      </article>
+      <article class="feature">
+        <div class="icon">🎮</div>
+        <h3>Responsive Controls</h3>
+        <p>Low input delay and consistent movement for PC, mobile, and console.</p>
+      </article>
+      <article class="feature">
+        <div class="icon">🛡️</div>
+        <h3>Smart Anti‑Cheat</h3>
+        <p>Heuristics, behavior flags, and server‑side checks to keep matches clean.</p>
+      </article>
+      <article class="feature">
+        <div class="icon">🏆</div>
+        <h3>Ranked Seasons</h3>
+        <p>Elo, divisions, and cosmetic rewards to celebrate your climb.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====== SHOWCASE ====== -->
+  <section id="showcase" class="container">
+    <h2 class="section-title">Game Showcase</h2>
+    <p class="section-sub">A glimpse at what we’re building. More reveals in the Discord!</p>
+    <div class="showcase">
+      <article class="tile">
+        <div class="thumb" role="img" aria-label="Arena map with neon skyline"></div>
+        <h3>Project: Skyline Arena</h3>
+        <p class="muted">Tight lanes. Vertical flanks. Abilities that reward timing over spam.</p>
+      </article>
+      <article class="tile">
+        <div class="thumb" role="img" aria-label="Industrial foundry map with molten core"></div>
+        <h3>Project: Foundry Clash</h3>
+        <p class="muted">Control the hot zone, rotate smart, and deny resources.</p>
+      </article>
+      <article class="tile">
+        <div class="thumb" role="img" aria-label="Training ground with targets"></div>
+        <h3>Aim & Movement Lab</h3>
+        <p class="muted">Drills to improve tracking, peeks, and movement tech. Leaderboards included.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ====== ROADMAP ====== -->
+  <section id="roadmap" class="container">
+    <h2 class="section-title">Roadmap</h2>
+    <p class="section-sub">High‑level milestones we’re tracking publicly.</p>
+    <div class="roadmap">
+      <div class="step">
+        <h4>Prototype (Now)</h4>
+        <div class="when">Q3 • Playtest signups</div>
+        <p>Core movement, weapons sandbox, initial maps, and basic matchmaking.</p>
+      </div>
+      <div class="step">
+        <h4>Alpha</h4>
+        <div class="when">Q4 • Closed tests</div>
+        <p>Ranked playlists, anti‑cheat pass, and cross‑platform polish.</p>
+      </div>
+      <div class="step">
+        <h4>Beta</h4>
+        <div class="when">TBA • Public</div>
+        <p>Season Zero launch, cosmetics, and creator events.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== COMMUNITY CTA ====== -->
+  <section id="community" class="container">
+    <div class="cta glass">
+      <div>
+        <h3 class="section-title" style="margin:0 0 6px">Join the community</h3>
+        <p>Get early access, drop feedback, and find teammates in our Discord.</p>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap">
+        <a class="btn" href="https://discord.gg/Hbx2PrTukA" target="_blank" rel="noopener" aria-label="Open Discord invite">Join Discord</a>
+        <button class="btn secondary" id="copyInvite2" data-invite="https://discord.gg/Hbx2PrTukA" aria-label="Copy Discord invite">Copy Invite</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>© <span id="year"></span> <strong>Studio Horizon</strong> — Roblox PvP done right.</div>
+        <div class="social">
+          <a href="https://discord.gg/Hbx2PrTukA" target="_blank" rel="noopener" aria-label="Join Studio Horizon on Discord">
+            <span>💬</span> <span>Discord</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== UTILITIES ======
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+
+    // ====== YEAR ======
+    $('#year').textContent = new Date().getFullYear();
+
+    // ====== THEME TOGGLE ======
+    (function themeInit(){
+      const pref = localStorage.getItem('sh-theme');
+      if(pref === 'light' || pref === 'dark'){
+        document.documentElement.setAttribute(
